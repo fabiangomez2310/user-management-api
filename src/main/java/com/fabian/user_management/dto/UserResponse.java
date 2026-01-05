@@ -1,0 +1,25 @@
+package com.fabian.user_management.dto;
+
+
+import com.fabian.user_management.entity.User;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class UserResponse {
+
+    private Long id;
+
+    private String name;
+
+    private String email;
+
+    public static UserResponse fromEntity(User user){
+        UserResponse response = new UserResponse();
+        response.setId(user.getId());
+        response.setName(user.getName());
+        response.setEmail(user.getEmail());
+        return response;
+    }
+}
